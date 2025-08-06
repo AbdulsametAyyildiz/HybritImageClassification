@@ -1,0 +1,15 @@
+\begin{tabular}{llrrrrr}
+\toprule
+Dataset & Method & Accuracy & F1-Score & Precision & Recall & Training Time (s) \\
+\midrule
+CIFAR-10 & HOG + SVM & 0.6362 & 0.6359 & 0.6368 & 0.6362 & 2142.0298 \\
+CIFAR-10 & CNN & 0.8370 & 0.8344 & 0.8363 & 0.8370 & 1281.2258 \\
+CIFAR-10 & Hybrid (CNN+HOG+XGBoost) & 0.8409 & 0.8411 & 0.8416 & 0.8409 & 58.5813 \\
+CIFAR-100 & HOG + SVM & 0.2846 & 0.2771 & 0.2772 & 0.2846 & 1516.7903 \\
+CIFAR-100 & CNN & 0.5490 & 0.5474 & 0.5682 & 0.5490 & 1292.9837 \\
+CIFAR-100 & Hybrid (CNN+HOG+XGBoost) & 0.5048 & 0.5056 & 0.5090 & 0.5048 & 553.6762 \\
+Fashion-MNIST & HOG + SVM & 0.8504 & 0.8501 & 0.8500 & 0.8504 & 167.2989 \\
+Fashion-MNIST & CNN & 0.9272 & 0.9264 & 0.9270 & 0.9272 & 1231.5343 \\
+Fashion-MNIST & Hybrid (CNN+HOG+XGBoost) & 0.9339 & 0.9339 & 0.9340 & 0.9339 & 46.8954 \\
+\bottomrule
+\end{tabular}

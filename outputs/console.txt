@@ -1,0 +1,279 @@
+1. Importing libraries...
+2. Setting up parameters...
+================================================================================
+HYBRID IMAGE CLASSIFICATION - COMPREHENSIVE EVALUATION
+================================================================================
+
+==================== PROCESSING CIFAR-10 ====================
+
+   Loading and preprocessing CIFAR-10 dataset...
+      Training data shape: (50000, 32, 32, 3)
+      Test data shape: (10000, 32, 32, 3)
+      Number of classes: 10
+
+--- Method 1: Traditional (HOG + SVM) ---
+
+   Running HOG + SVM for CIFAR-10...
+      Extracting HOG features for CIFAR-10...
+HOG extraction: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 50000/50000 [00:10<00:00, 4984.32it/s]
+      Extracting HOG features for CIFAR-10...
+HOG extraction: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 10000/10000 [00:02<00:00, 4988.94it/s]
+      Training SVM model...
+      HOG + SVM Results - Accuracy: 0.6362, F1: 0.6359
+   Plot saved: cifar_10_hog_+_svm_confusion_matrix.png
+
+--- Method 2: Deep Learning (CNN) ---
+
+   Running CNN for CIFAR-10...
+      Training CNN model...
+Epoch 1/20
+704/704 [==============================] - 59s 81ms/step - loss: 1.6451 - accuracy: 0.4455 - val_loss: 1.1657 - val_accuracy: 0.5724
+Epoch 2/20
+704/704 [==============================] - 58s 83ms/step - loss: 1.0995 - accuracy: 0.6116 - val_loss: 0.9191 - val_accuracy: 0.6826
+Epoch 3/20
+704/704 [==============================] - 60s 86ms/step - loss: 0.9221 - accuracy: 0.6753 - val_loss: 0.8332 - val_accuracy: 0.7170
+Epoch 4/20
+704/704 [==============================] - 61s 87ms/step - loss: 0.8350 - accuracy: 0.7059 - val_loss: 0.8006 - val_accuracy: 0.7348
+Epoch 5/20
+704/704 [==============================] - 61s 86ms/step - loss: 0.7726 - accuracy: 0.7306 - val_loss: 0.6880 - val_accuracy: 0.7636
+Epoch 6/20
+704/704 [==============================] - 62s 88ms/step - loss: 0.7178 - accuracy: 0.7497 - val_loss: 0.7509 - val_accuracy: 0.7426
+Epoch 7/20
+704/704 [==============================] - 63s 90ms/step - loss: 0.6747 - accuracy: 0.7670 - val_loss: 0.7505 - val_accuracy: 0.7476
+Epoch 8/20
+704/704 [==============================] - 67s 95ms/step - loss: 0.6396 - accuracy: 0.7770 - val_loss: 0.6287 - val_accuracy: 0.7896
+Epoch 9/20
+704/704 [==============================] - 66s 94ms/step - loss: 0.6072 - accuracy: 0.7894 - val_loss: 0.6381 - val_accuracy: 0.7856
+Epoch 10/20
+704/704 [==============================] - 65s 93ms/step - loss: 0.5777 - accuracy: 0.7998 - val_loss: 0.6177 - val_accuracy: 0.7976
+Epoch 11/20
+704/704 [==============================] - 65s 92ms/step - loss: 0.5529 - accuracy: 0.8066 - val_loss: 0.5322 - val_accuracy: 0.8192
+Epoch 12/20
+704/704 [==============================] - 66s 93ms/step - loss: 0.5363 - accuracy: 0.8130 - val_loss: 0.5489 - val_accuracy: 0.8176
+Epoch 13/20
+704/704 [==============================] - 68s 96ms/step - loss: 0.5146 - accuracy: 0.8197 - val_loss: 0.5264 - val_accuracy: 0.8258
+Epoch 14/20
+704/704 [==============================] - 65s 93ms/step - loss: 0.4937 - accuracy: 0.8284 - val_loss: 0.5178 - val_accuracy: 0.8218
+Epoch 15/20
+704/704 [==============================] - 65s 93ms/step - loss: 0.4778 - accuracy: 0.8330 - val_loss: 0.5029 - val_accuracy: 0.8356
+Epoch 16/20
+704/704 [==============================] - 66s 93ms/step - loss: 0.4709 - accuracy: 0.8352 - val_loss: 0.5294 - val_accuracy: 0.8270
+Epoch 17/20
+704/704 [==============================] - 66s 94ms/step - loss: 0.4497 - accuracy: 0.8425 - val_loss: 0.4736 - val_accuracy: 0.8428
+Epoch 18/20
+704/704 [==============================] - 66s 94ms/step - loss: 0.4394 - accuracy: 0.8452 - val_loss: 0.6502 - val_accuracy: 0.7848
+Epoch 19/20
+704/704 [==============================] - 65s 93ms/step - loss: 0.4314 - accuracy: 0.8491 - val_loss: 0.4551 - val_accuracy: 0.8462
+Epoch 20/20
+704/704 [==============================] - 67s 95ms/step - loss: 0.4208 - accuracy: 0.8513 - val_loss: 0.4581 - val_accuracy: 0.8490
+   Plot saved: cifar_10_cnn_training_history.png
+313/313 [==============================] - 5s 17ms/step
+      CNN Results - Accuracy: 0.8370, F1: 0.8344
+   Plot saved: cifar_10_cnn_confusion_matrix.png
+
+--- Method 3: Proposed Hybrid (CNN + HOG + XGBoost) ---
+
+   Running Hybrid Method for CIFAR-10...
+      Extracting CNN features...
+1563/1563 [==============================] - 29s 18ms/step
+313/313 [==============================] - 6s 18ms/step
+      Extracting HOG features for CIFAR-10...
+HOG extraction: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 50000/50000 [00:10<00:00, 4626.88it/s]
+      Extracting HOG features for CIFAR-10...
+HOG extraction: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 10000/10000 [00:02<00:00, 4636.01it/s]
+      Combining features...
+      Training XGBoost model...
+      Hybrid Results - Accuracy: 0.8409, F1: 0.8411
+   Plot saved: cifar_10_hybrid_method_confusion_matrix.png
+
+==================== PROCESSING CIFAR-100 ====================
+
+   Loading and preprocessing CIFAR-100 dataset...
+      Training data shape: (50000, 32, 32, 3)
+      Test data shape: (10000, 32, 32, 3)
+      Number of classes: 100
+
+--- Method 1: Traditional (HOG + SVM) ---
+
+   Running HOG + SVM for CIFAR-100...
+      Extracting HOG features for CIFAR-100...
+HOG extraction: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 50000/50000 [00:11<00:00, 4310.96it/s]
+      Extracting HOG features for CIFAR-100...
+HOG extraction: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 10000/10000 [00:02<00:00, 4608.59it/s]
+      Training SVM model...
+      HOG + SVM Results - Accuracy: 0.2846, F1: 0.2771
+   Plot saved: cifar_100_hog_+_svm_confusion_matrix.png
+
+--- Method 2: Deep Learning (CNN) ---
+
+   Running CNN for CIFAR-100...
+      Training CNN model...
+Epoch 1/20
+704/704 [==============================] - 63s 87ms/step - loss: 4.0321 - accuracy: 0.1124 - val_loss: 3.3475 - val_accuracy: 0.2116
+Epoch 2/20
+704/704 [==============================] - 61s 87ms/step - loss: 3.1149 - accuracy: 0.2353 - val_loss: 2.8919 - val_accuracy: 0.2866
+Epoch 3/20
+704/704 [==============================] - 62s 88ms/step - loss: 2.7392 - accuracy: 0.3064 - val_loss: 2.6243 - val_accuracy: 0.3298
+Epoch 4/20
+704/704 [==============================] - 63s 89ms/step - loss: 2.5140 - accuracy: 0.3512 - val_loss: 2.6635 - val_accuracy: 0.3442
+Epoch 5/20
+704/704 [==============================] - 65s 92ms/step - loss: 2.3834 - accuracy: 0.3790 - val_loss: 2.3633 - val_accuracy: 0.3834
+Epoch 6/20
+704/704 [==============================] - 66s 94ms/step - loss: 2.2652 - accuracy: 0.4048 - val_loss: 2.1729 - val_accuracy: 0.4374
+Epoch 7/20
+704/704 [==============================] - 66s 94ms/step - loss: 2.1706 - accuracy: 0.4213 - val_loss: 2.2504 - val_accuracy: 0.4100
+Epoch 8/20
+704/704 [==============================] - 66s 94ms/step - loss: 2.0953 - accuracy: 0.4367 - val_loss: 1.9924 - val_accuracy: 0.4648
+Epoch 9/20
+704/704 [==============================] - 66s 94ms/step - loss: 2.0310 - accuracy: 0.4528 - val_loss: 1.9336 - val_accuracy: 0.4770
+Epoch 10/20
+704/704 [==============================] - 67s 95ms/step - loss: 1.9830 - accuracy: 0.4669 - val_loss: 1.9732 - val_accuracy: 0.4718
+Epoch 11/20
+704/704 [==============================] - 65s 93ms/step - loss: 1.9197 - accuracy: 0.4765 - val_loss: 2.0590 - val_accuracy: 0.4736
+Epoch 12/20
+704/704 [==============================] - 65s 92ms/step - loss: 1.8755 - accuracy: 0.4872 - val_loss: 1.8722 - val_accuracy: 0.5034
+Epoch 13/20
+704/704 [==============================] - 65s 92ms/step - loss: 1.8324 - accuracy: 0.5019 - val_loss: 1.8587 - val_accuracy: 0.4918
+Epoch 14/20
+704/704 [==============================] - 65s 92ms/step - loss: 1.7955 - accuracy: 0.5048 - val_loss: 1.8467 - val_accuracy: 0.5046
+Epoch 15/20
+704/704 [==============================] - 65s 92ms/step - loss: 1.7466 - accuracy: 0.5161 - val_loss: 1.8939 - val_accuracy: 0.4952
+Epoch 16/20
+704/704 [==============================] - 65s 92ms/step - loss: 1.7135 - accuracy: 0.5240 - val_loss: 1.7108 - val_accuracy: 0.5248
+Epoch 17/20
+704/704 [==============================] - 64s 92ms/step - loss: 1.6916 - accuracy: 0.5307 - val_loss: 1.6708 - val_accuracy: 0.5402
+Epoch 18/20
+704/704 [==============================] - 65s 92ms/step - loss: 1.6609 - accuracy: 0.5376 - val_loss: 1.6822 - val_accuracy: 0.5304
+Epoch 19/20
+704/704 [==============================] - 65s 92ms/step - loss: 1.6349 - accuracy: 0.5436 - val_loss: 1.7138 - val_accuracy: 0.5296
+Epoch 20/20
+704/704 [==============================] - 65s 92ms/step - loss: 1.6231 - accuracy: 0.5425 - val_loss: 1.6928 - val_accuracy: 0.5402
+   Plot saved: cifar_100_cnn_training_history.png
+313/313 [==============================] - 6s 19ms/step
+      CNN Results - Accuracy: 0.5490, F1: 0.5474
+   Plot saved: cifar_100_cnn_confusion_matrix.png
+
+--- Method 3: Proposed Hybrid (CNN + HOG + XGBoost) ---
+
+   Running Hybrid Method for CIFAR-100...
+      Extracting CNN features...
+1563/1563 [==============================] - 29s 18ms/step
+313/313 [==============================] - 6s 18ms/step
+      Extracting HOG features for CIFAR-100...
+HOG extraction: 100%|███████████████████████████████████████████████████████████████████████████| 50000/50000 [00:10<00:00, 4634.08it/s]
+      Extracting HOG features for CIFAR-100...
+HOG extraction: 100%|███████████████████████████████████████████████████████████████████████████| 10000/10000 [00:02<00:00, 4628.73it/s]
+      Combining features...
+      Training XGBoost model...
+      Hybrid Results - Accuracy: 0.5048, F1: 0.5056
+   Plot saved: cifar_100_hybrid_method_confusion_matrix.png
+
+==================== PROCESSING Fashion-MNIST ====================
+
+   Loading and preprocessing Fashion-MNIST dataset...
+      Limiting training data to first 50000 samples.
+      Training data shape: (50000, 28, 28, 3)
+      Test data shape: (10000, 28, 28, 3)
+      Number of classes: 10
+
+--- Method 1: Traditional (HOG + SVM) ---
+
+   Running HOG + SVM for Fashion-MNIST...
+      Extracting HOG features for Fashion-MNIST...
+HOG extraction: 100%|███████████████████████████████████████████████████████████████████████████| 50000/50000 [00:06<00:00, 8140.68it/s]
+      Extracting HOG features for Fashion-MNIST...
+HOG extraction: 100%|███████████████████████████████████████████████████████████████████████████| 10000/10000 [00:01<00:00, 9230.69it/s]
+      Training SVM model...
+      HOG + SVM Results - Accuracy: 0.8504, F1: 0.8501
+   Plot saved: fashion_mnist_hog_+_svm_confusion_matrix.png
+
+--- Method 2: Deep Learning (CNN) ---
+
+   Running CNN for Fashion-MNIST...
+      Training CNN model...
+Epoch 1/20
+704/704 [==============================] - 67s 92ms/step - loss: 0.6081 - accuracy: 0.7864 - val_loss: 0.3765 - val_accuracy: 0.8546
+Epoch 2/20
+704/704 [==============================] - 62s 88ms/step - loss: 0.3707 - accuracy: 0.8646 - val_loss: 0.2955 - val_accuracy: 0.8932
+Epoch 3/20
+704/704 [==============================] - 66s 93ms/step - loss: 0.3159 - accuracy: 0.8858 - val_loss: 0.2650 - val_accuracy: 0.9024
+Epoch 4/20
+704/704 [==============================] - 64s 91ms/step - loss: 0.2918 - accuracy: 0.8956 - val_loss: 0.2389 - val_accuracy: 0.9116
+Epoch 5/20
+704/704 [==============================] - 62s 88ms/step - loss: 0.2732 - accuracy: 0.9020 - val_loss: 0.2861 - val_accuracy: 0.8900
+Epoch 6/20
+704/704 [==============================] - 62s 87ms/step - loss: 0.2545 - accuracy: 0.9081 - val_loss: 0.2417 - val_accuracy: 0.9136
+Epoch 7/20
+704/704 [==============================] - 61s 87ms/step - loss: 0.2440 - accuracy: 0.9120 - val_loss: 0.2106 - val_accuracy: 0.9246
+Epoch 8/20
+704/704 [==============================] - 61s 87ms/step - loss: 0.2339 - accuracy: 0.9153 - val_loss: 0.2074 - val_accuracy: 0.9218
+Epoch 9/20
+704/704 [==============================] - 61s 87ms/step - loss: 0.2198 - accuracy: 0.9197 - val_loss: 0.1929 - val_accuracy: 0.9276
+Epoch 10/20
+704/704 [==============================] - 61s 87ms/step - loss: 0.2135 - accuracy: 0.9221 - val_loss: 0.2176 - val_accuracy: 0.9214
+Epoch 11/20
+704/704 [==============================] - 62s 87ms/step - loss: 0.2043 - accuracy: 0.9259 - val_loss: 0.1970 - val_accuracy: 0.9270
+Epoch 12/20
+704/704 [==============================] - 62s 89ms/step - loss: 0.1953 - accuracy: 0.9294 - val_loss: 0.2053 - val_accuracy: 0.9266
+Epoch 13/20
+704/704 [==============================] - 62s 88ms/step - loss: 0.1926 - accuracy: 0.9294 - val_loss: 0.1913 - val_accuracy: 0.9332
+Epoch 14/20
+704/704 [==============================] - 60s 86ms/step - loss: 0.1822 - accuracy: 0.9335 - val_loss: 0.1954 - val_accuracy: 0.9274
+Epoch 15/20
+704/704 [==============================] - 60s 85ms/step - loss: 0.1824 - accuracy: 0.9337 - val_loss: 0.1901 - val_accuracy: 0.9302
+Epoch 16/20
+704/704 [==============================] - 60s 85ms/step - loss: 0.1736 - accuracy: 0.9370 - val_loss: 0.1777 - val_accuracy: 0.9368
+Epoch 17/20
+704/704 [==============================] - 60s 85ms/step - loss: 0.1674 - accuracy: 0.9378 - val_loss: 0.1787 - val_accuracy: 0.9362
+Epoch 18/20
+704/704 [==============================] - 60s 85ms/step - loss: 0.1663 - accuracy: 0.9389 - val_loss: 0.1840 - val_accuracy: 0.9342
+Epoch 19/20
+704/704 [==============================] - 60s 85ms/step - loss: 0.1595 - accuracy: 0.9411 - val_loss: 0.1819 - val_accuracy: 0.9388
+Epoch 20/20
+704/704 [==============================] - 59s 84ms/step - loss: 0.1527 - accuracy: 0.9447 - val_loss: 0.1856 - val_accuracy: 0.9362
+   Plot saved: fashion_mnist_cnn_training_history.png
+313/313 [==============================] - 5s 16ms/step
+      CNN Results - Accuracy: 0.9272, F1: 0.9264
+   Plot saved: fashion_mnist_cnn_confusion_matrix.png
+
+--- Method 3: Proposed Hybrid (CNN + HOG + XGBoost) ---
+
+   Running Hybrid Method for Fashion-MNIST...
+      Extracting CNN features...
+1563/1563 [==============================] - 30s 19ms/step
+313/313 [==============================] - 5s 17ms/step
+      Extracting HOG features for Fashion-MNIST...
+HOG extraction: 100%|███████████████████████████████████████████████████████████████████████████| 50000/50000 [00:05<00:00, 9158.25it/s]
+      Extracting HOG features for Fashion-MNIST...
+HOG extraction: 100%|███████████████████████████████████████████████████████████████████████████| 10000/10000 [00:01<00:00, 9050.29it/s]
+      Combining features...
+      Training XGBoost model...
+      Hybrid Results - Accuracy: 0.9339, F1: 0.9339
+   Plot saved: fashion_mnist_hybrid_method_confusion_matrix.png
+
+================================================================================
+COMPREHENSIVE RESULTS ANALYSIS
+================================================================================
+   Results table saved: comprehensive_results.csv
+
+Detailed Results:
+      Dataset                   Method  Accuracy  F1-Score  Precision  Recall  Training Time (s)
+     CIFAR-10                HOG + SVM    0.6362    0.6359     0.6368  0.6362          2142.0298
+     CIFAR-10                      CNN    0.8370    0.8344     0.8363  0.8370          1281.2258
+     CIFAR-10 Hybrid (CNN+HOG+XGBoost)    0.8409    0.8411     0.8416  0.8409            58.5813
+    CIFAR-100                HOG + SVM    0.2846    0.2771     0.2772  0.2846          1516.7903
+    CIFAR-100                      CNN    0.5490    0.5474     0.5682  0.5490          1292.9837
+    CIFAR-100 Hybrid (CNN+HOG+XGBoost)    0.5048    0.5056     0.5090  0.5048           553.6762
+Fashion-MNIST                HOG + SVM    0.8504    0.8501     0.8500  0.8504           167.2989
+Fashion-MNIST                      CNN    0.9272    0.9264     0.9270  0.9272          1231.5343
+Fashion-MNIST Hybrid (CNN+HOG+XGBoost)    0.9339    0.9339     0.9340  0.9339            46.8954
+   Plot saved: comprehensive_accuracy_comparison.png
+   Plot saved: performance_metrics_heatmap.png
+   Plot saved: training_time_comparison.png
+   Plot saved: method_ranking.png
+   Comprehensive report saved: experiment_report.txt
+
+================================================================================
+PROJECT SUCCESSFULLY COMPLETED!
+All results, plots, and reports have been saved to the 'outputs' directory.
+================================================================================

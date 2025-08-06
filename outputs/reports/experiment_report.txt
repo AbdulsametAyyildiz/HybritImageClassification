@@ -1,0 +1,32 @@
+================================================================================
+HYBRID IMAGE CLASSIFICATION - COMPREHENSIVE EXPERIMENT REPORT
+================================================================================
+
+METHODOLOGY:
+1. Traditional Method: HOG features + SVM classifier
+2. Deep Learning Method: Convolutional Neural Network (CNN)
+3. Proposed Hybrid Method: CNN+HOG features + XGBoost classifier
+
+DATASETS EVALUATED:
+- CIFAR-10: 10 classes, Image size: (32, 32, 3)
+- CIFAR-100: 100 classes, Image size: (32, 32, 3)
+- Fashion-MNIST: 10 classes, Image size: (28, 28, 3)
+
+RESULTS SUMMARY:
+------------------------------------------------------------
+Dataset         Method                    Accuracy   F1-Score  
+------------------------------------------------------------
+CIFAR-10        HOG + SVM                 0.6362     0.6359    
+CIFAR-10        CNN                       0.8370     0.8344    
+CIFAR-10        Hybrid (CNN+HOG+XGBoost)  0.8409     0.8411    
+CIFAR-100       HOG + SVM                 0.2846     0.2771    
+CIFAR-100       CNN                       0.5490     0.5474    
+CIFAR-100       Hybrid (CNN+HOG+XGBoost)  0.5048     0.5056    
+Fashion-MNIST   HOG + SVM                 0.8504     0.8501    
+Fashion-MNIST   CNN                       0.9272     0.9264    
+Fashion-MNIST   Hybrid (CNN+HOG+XGBoost)  0.9339     0.9339    
+
+KEY FINDINGS:
+- CIFAR-10: Best method is Hybrid (CNN+HOG+XGBoost) with 0.8409 accuracy
+- CIFAR-100: Best method is CNN with 0.5490 accuracy
+- Fashion-MNIST: Best method is Hybrid (CNN+HOG+XGBoost) with 0.9339 accuracy
